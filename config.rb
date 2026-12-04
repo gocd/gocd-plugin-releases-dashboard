@@ -33,11 +33,13 @@ end
 
 helpers do
   def adjusted_downloads?(repo)
-    repo.latest_release_download_per_month > 720
+    repo.latest_release_download_per_month > 700
   end
 
   def downloads_per_month(repo)
-    repo.latest_release_download_per_month - (adjusted_downloads?(repo) ? 720 : 0)
+    return repo.latest_release_download_per_month unless adjusted_downloads?(repo)
+
+    [repo.latest_release_download_per_month - 720, 0].max
   end
 
   def color_for(repo)
