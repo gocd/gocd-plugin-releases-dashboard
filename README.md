@@ -2,6 +2,8 @@
 
 This project generates the dashboard at https://gocd.github.io/gocd-plugin-releases-dashboard/
 
+Monthly download estimates above 720 are reduced by 720 to account for hourly
+plugin update checks on build.gocd.org. The dashboard also shows the raw estimate.
 
 # Building
 

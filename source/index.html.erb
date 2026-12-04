@@ -28,8 +28,8 @@ title: Plugin Releases Dashboard
             <%= number_with_precision(Time.now.to_date - repo.latest_release_date.to_date, :precision => 0, :delimiter => ',') %> days ago.
             <br/><br/>
             Downloaded
-            <%= link_to("~#{repo.latest_release_download_per_month.round} times", repo.latest_release_download_stats) %>
-            per month since last release.
+            <%= link_to("~#{downloads_per_month(repo).round} times", repo.latest_release_download_stats) %>
+            per month since last release.<% if adjusted_downloads?(repo) %> (adjusted, raw <%= repo.latest_release_download_per_month.round %>x)<% end %>
           <% else %>
             Never released
           <% end %>

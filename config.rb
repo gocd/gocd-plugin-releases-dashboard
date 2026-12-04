@@ -32,6 +32,14 @@ class HealthSeverity
 end
 
 helpers do
+  def adjusted_downloads?(repo)
+    repo.latest_release_download_per_month > 720
+  end
+
+  def downloads_per_month(repo)
+    repo.latest_release_download_per_month - (adjusted_downloads?(repo) ? 720 : 0)
+  end
+
   def color_for(repo)
     HealthSeverity::COLOR[severity_for(repo) || (raise "unknown severity for repo #{repo}")]
   end
@@ -39,7 +47,7 @@ helpers do
   def severity_for(repo)
     if repo.latest_release_date === nil
       HealthSeverity::UNKNOWN
-    elsif Time.now - repo.latest_release_date > 180.days && repo.latest_release_download_per_month.round <= 1
+    elsif Time.now - repo.latest_release_date > 180.days && downloads_per_month(repo).round <= 1
       # If it's been a while since latest release, and basically no-one downloads, do we care?
       HealthSeverity::UNKNOWN
     elsif Time.now - repo.latest_release_date > 365.days
